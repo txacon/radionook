@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy / Política de Privacidad — RadioNook</title>
+  <meta name="description" content="RadioNook Privacy Policy. Zero tracking, zero telemetry, zero ads, local on-device storage.">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0f0f12;
+      --border: #2c2c33;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --amber: #f2a65a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand { font-size: 1.25rem; text-decoration: none; }
+    .brand .light { color: var(--text); font-weight: 400; }
+    .brand .bold { color: var(--amber); font-weight: 700; }
+    .lang-nav a {
+      color: var(--amber);
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 0.92rem;
+    }
+    .lang-nav a:hover { text-decoration: underline; }
+    h1 { font-size: 1.85rem; margin-bottom: 8px; }
+    .updated { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+    }
+    h2 { font-size: 1.35rem; color: var(--amber); margin-bottom: 14px; }
+    h3 { font-size: 1.03rem; margin: 18px 0 6px; color: var(--text); }
+    p, li { color: #d4d4d8; font-size: 0.96rem; }
+    ul { padding-left: 22px; margin: 6px 0; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #1c1c22;
+      color: var(--amber);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    a { color: var(--amber); }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="light">Radio</span><span class="bold">Nook</span></a>
+      <nav class="lang-nav">
+        <a href="#en">English</a>
+        <a href="#es">Español</a>
+        <a href="index.html">Home</a>
+      </nav>
+    </header>
+
+    <h1>Privacy Policy / Política de Privacidad</h1>
+    <p class="updated"><strong>Last updated / Última actualización:</strong> December 2026</p>
+
+    <section id="en">
+      <h2>English</h2>
+      <p>RadioNook is built with privacy as a core principle:</p>
+
+      <h3>1. Zero Tracking &amp; Zero Telemetry</h3>
+      <ul>
+        <li>RadioNook contains <strong>no analytics SDKs, no crash-reporting trackers, no advertising SDKs, and no user accounts</strong>.</li>
+        <li>We do not collect, store, sell, or share any personal data.</li>
+      </ul>
+
+      <h3>2. Local On-Device Storage</h3>
+      <ul>
+        <li>Your subscriptions, episode progress, playback queue, bookmarks, listening history, downloaded audio files, and preferences are stored strictly locally on your device (SQLite/Room and SharedPreferences).</li>
+        <li>If you configure private RSS feeds with credentials (HTTP Basic or Bearer tokens), those credentials are encrypted locally using <strong>Android Keystore (AES-256-GCM)</strong>, sent only over HTTPS to their configured origin/path prefix, and never forwarded on cross-domain redirects.</li>
+      </ul>
+
+      <h3>3. Network Connections</h3>
+      <ul>
+        <li>Network requests are made solely to fetch content you browse, search, subscribe to, stream, or download directly from RSS feeds, audio servers, and open public directories:
+          <ul>
+            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, optional Podcast Index</li>
+            <li><strong>Live Radio:</strong> Radio-Browser, SomaFM, Radio Paradise, Nightride FM, FIP &amp; France Musique (Radio France), Radio Swiss (SRG SSR), KEXP, NTS Radio</li>
+            <li><strong>Public-Domain Audiobooks:</strong> LibriVox, Internet Archive, Legamus</li>
+          </ul>
+        </li>
+        <li>Those third-party servers receive standard HTTP connection metadata (such as your IP address and the app <code>User-Agent</code>) under their own privacy policies.</li>
+      </ul>
+
+      <h3>4. Backups &amp; Sharing</h3>
+      <ul>
+        <li>Optional Android Auto Backup and manual JSON/OPML exports <strong>exclude private feeds (<code>isPrivate = true</code>) by default</strong> so private tokens never leave your device unintentionally.</li>
+        <li>Sharing generates direct resource links (feed URL, stream URL, <code>archive.org/details/...</code>, or audio <code>#t=</code>) and blocks private feeds.</li>
+      </ul>
+
+      <h3>5. Permissions</h3>
+      <ul>
+        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: stream/download audio and check Wi-Fi vs. mobile data rules.</li>
+        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reliable background audio playback (released when paused).</li>
+        <li><code>POST_NOTIFICATIONS</code> (optional, requested contextually): lockscreen media controls and download progress on Android 13+.</li>
+        <li><code>SET_ALARM</code> (optional): export a downloaded episode as an alarm tone for your device's clock app.</li>
+      </ul>
+
+      <h3>6. Contact</h3>
+      <p>For questions or privacy inquiries, email: <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a></p>
+    </section>
+
+    <section id="es" lang="es">
+      <h2>Español</h2>
+      <p>RadioNook está diseñada con la privacidad como principio fundamental:</p>
+
+      <h3>1. Cero rastreo y cero telemetría</h3>
+      <ul>
+        <li>RadioNook <strong>no incluye SDKs de analítica, rastreadores de fallos, publicidad ni cuentas de usuario</strong>.</li>
+        <li>No recopilamos, almacenamos, vendemos ni compartimos datos personales.</li>
+      </ul>
+
+      <h3>2. Almacenamiento local en el dispositivo</h3>
+      <ul>
+        <li>Tus suscripciones, progreso, cola de reproducción, marcadores, historial, descargas y ajustes se guardan exclusivamente en tu dispositivo (SQLite/Room y SharedPreferences).</li>
+        <li>Si añades feeds RSS privados con credenciales (HTTP Basic o Bearer), se cifran localmente con <strong>Android Keystore (AES-256-GCM)</strong>, solo se envían por HTTPS a su origen y prefijo configurados y nunca se reenvían tras redirecciones entre dominios.</li>
+      </ul>
+
+      <h3>3. Conexiones de red</h3>
+      <ul>
+        <li>La app solo se conecta a Internet para obtener contenido que tú buscas, escuchas, descargas o al que te suscribes directamente en feeds RSS, servidores de audio y directorios públicos abiertos:
+          <ul>
+            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, Podcast Index (opcional)</li>
+            <li><strong>Radio en directo:</strong> Radio-Browser, SomaFM, Radio Paradise, Nightride FM, FIP y France Musique (Radio France), Radio Swiss (SRG SSR), KEXP, NTS Radio</li>
+            <li><strong>Audiolibros de dominio público:</strong> LibriVox, Internet Archive, Legamus</li>
+          </ul>
+        </li>
+        <li>Estos servicios externos reciben los metadatos HTTP estándar (como tu dirección IP y el <code>User-Agent</code>) sujetos a sus propias políticas de privacidad.</li>
+      </ul>
+
+      <h3>4. Copias de seguridad y compartición</h3>
+      <ul>
+        <li>La copia automática opcional de Android y las exportaciones manuales JSON/OPML <strong>excluyen por defecto los feeds privados (<code>isPrivate = true</code>)</strong> para evitar fugas de tokens.</li>
+        <li>La opción Compartir envía la URL directa del recurso (RSS, stream, <code>archive.org/details/...</code> o audio <code>#t=</code>) y bloquea feeds privados.</li>
+      </ul>
+
+      <h3>5. Permisos</h3>
+      <ul>
+        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: reproducir/descargar audio y respetar las reglas de Wi-Fi vs. datos móviles.</li>
+        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reproducción estable en segundo plano (liberado al pausar).</li>
+        <li><code>POST_NOTIFICATIONS</code> (opcional, contextual): controles de pantalla de bloqueo y progreso de descargas en Android 13+.</li>
+        <li><code>SET_ALARM</code> (opcional): exportar un episodio descargado como tono de alarma del reloj del sistema.</li>
+      </ul>
+
+      <h3>6. Contacto</h3>
+      <p>Para dudas o consultas sobre privacidad, escribe a: <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a></p>
+    </section>
+
+    <footer>
+      <span>© 2026 RadioNook</span>
+      <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
