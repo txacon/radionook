@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy / Política de Privacidad — RadioNook</title>
-  <meta name="description" content="RadioNook Privacy Policy. Zero tracking, zero telemetry, zero ads, local on-device storage.">
+  <title>Privacy Policy / Política de privacidad — RadioNook</title>
+  <meta name="description" content="RadioNook Privacy Policy / Política de privacidad. Zero tracking, zero telemetry, zero ads, local on-device storage.">
+  <link rel="canonical" href="https://txacon.github.io/radionook/privacy.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy / Política de privacidad — RadioNook">
+  <meta property="og:description" content="Zero tracking, zero telemetry, zero ads, local on-device storage.">
+  <meta property="og:url" content="https://txacon.github.io/radionook/privacy.html">
+  <meta property="og:image" content="https://txacon.github.io/radionook/assets/img/og-image.png">
   <style>
     :root {
       --bg: #000000;
@@ -21,24 +28,40 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.7;
     }
+    a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
     .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 32px;
     }
-    .brand { font-size: 1.25rem; text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.25rem; text-decoration: none; color: inherit; letter-spacing: -0.02em; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle, #151519 0%, #000 100%);
+      border: 1.5px solid var(--border);
+      display: grid; place-items: center;
+    }
     .brand .light { color: var(--text); font-weight: 400; }
     .brand .bold { color: var(--amber); font-weight: 700; }
+    .lang-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
     .lang-nav a {
       color: var(--amber);
       text-decoration: none;
-      margin-left: 14px;
       font-size: 0.92rem;
     }
     .lang-nav a:hover { text-decoration: underline; }
@@ -75,21 +98,34 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html"><span class="light">Radio</span><span class="bold">Nook</span></a>
-      <nav class="lang-nav">
-        <a href="#en">English</a>
-        <a href="#es">Español</a>
-        <a href="index.html">Home</a>
+      <a class="brand" id="brand-link" href="index.html">
+        <span class="mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 108 108" fill="none">
+            <circle cx="54" cy="54" r="34" stroke="#2c2c33" stroke-width="3"/>
+            <rect x="36" y="34" width="6" height="40" rx="3" fill="#f2a65a"/>
+            <rect x="46" y="39" width="6" height="30" rx="3" fill="#f2a65a"/>
+            <rect x="56" y="44" width="6" height="20" rx="3" fill="#f2a65a"/>
+            <rect x="66" y="49" width="6" height="10" rx="3" fill="#f2a65a"/>
+          </svg>
+        </span>
+        <span><span class="light">Radio</span><span class="bold">Nook</span></span>
+      </a>
+      <nav class="lang-nav" aria-label="Language and navigation">
+        <a href="#en" id="jump-en">English</a>
+        <a href="#es" id="jump-es" lang="es">Español</a>
+        <a href="index.html" id="nav-home">Home / <span lang="es">Inicio</span></a>
       </nav>
     </header>
 
-    <h1>Privacy Policy / Política de Privacidad</h1>
-    <p class="updated"><strong>Last updated / Última actualización:</strong> December 2026</p>
+    <h1>Privacy Policy / <span lang="es">Política de privacidad</span></h1>
+    <p class="updated"><strong>Last updated / <span lang="es">Última actualización</span>:</strong> December 2026 / <span lang="es">diciembre de 2026</span></p>
 
     <section id="en">
       <h2>English</h2>
@@ -97,40 +133,41 @@
 
       <h3>1. Zero Tracking &amp; Zero Telemetry</h3>
       <ul>
-        <li>RadioNook contains <strong>no analytics SDKs, no crash-reporting trackers, no advertising SDKs, and no user accounts</strong>.</li>
+        <li>RadioNook contains <strong>no analytics tools, no crash-reporting trackers, no advertising tools, and no user accounts</strong>.</li>
         <li>We do not collect, store, sell, or share any personal data.</li>
       </ul>
 
       <h3>2. Local On-Device Storage</h3>
       <ul>
-        <li>Your subscriptions, episode progress, playback queue, bookmarks, listening history, downloaded audio files, and preferences are stored strictly locally on your device (SQLite/Room and SharedPreferences).</li>
-        <li>If you configure private RSS feeds with credentials (HTTP Basic or Bearer tokens), those credentials are encrypted locally using <strong>Android Keystore (AES-256-GCM)</strong>, sent only over HTTPS to their configured origin/path prefix, and never forwarded on cross-domain redirects.</li>
+        <li>Your subscriptions, episode progress, playback queue, bookmarks (when enabled), listening history, downloaded audio files, and preferences are stored locally on your device.</li>
+        <li>If you configure private RSS feeds with credentials (optional; applies when private RSS feeds are enabled in your version), those credentials are encrypted locally on your device using <strong>Android Keystore (AES-256-GCM)</strong>, sent only over HTTPS to their configured domain and path, and never forwarded on cross-domain redirects.</li>
       </ul>
 
       <h3>3. Network Connections</h3>
       <ul>
         <li>Network requests are made solely to fetch content you browse, search, subscribe to, stream, or download directly from RSS feeds, audio servers, and open public directories:
           <ul>
-            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, optional Podcast Index</li>
+            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, Podcast Index (when configured)</li>
             <li><strong>Live Radio:</strong> Radio-Browser, SomaFM, Radio Paradise, Nightride FM, FIP &amp; France Musique (Radio France), Radio Swiss (SRG SSR), KEXP, NTS Radio</li>
             <li><strong>Public-Domain Audiobooks:</strong> LibriVox, Internet Archive, Legamus</li>
           </ul>
         </li>
-        <li>Those third-party servers receive standard HTTP connection metadata (such as your IP address and the app <code>User-Agent</code>) under their own privacy policies.</li>
+        <li>Those third-party servers receive standard HTTP connection metadata (such as your IP address and the app identifier <code>User-Agent</code>) under their own privacy policies.</li>
       </ul>
 
       <h3>4. Backups &amp; Sharing</h3>
       <ul>
-        <li>Optional Android Auto Backup and manual JSON/OPML exports <strong>exclude private feeds (<code>isPrivate = true</code>) by default</strong> so private tokens never leave your device unintentionally.</li>
-        <li>Sharing generates direct resource links (feed URL, stream URL, <code>archive.org/details/...</code>, or audio <code>#t=</code>) and blocks private feeds.</li>
+        <li>Android Auto Backup (optional at the OS level) keeps only allow-listed settings and backup files, and excludes feeds marked as private by default.</li>
+        <li>Manual JSON/OPML exports (when enabled in your version) also exclude feeds marked as private by default so private credentials never leave your device unintentionally.</li>
+        <li>Sharing generates direct links to the feed, radio stream, archive.org page, or timestamped audio URL, and blocks private feeds when enabled.</li>
       </ul>
 
       <h3>5. Permissions</h3>
       <ul>
-        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: stream/download audio and check Wi-Fi vs. mobile data rules.</li>
-        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reliable background audio playback (released when paused).</li>
-        <li><code>POST_NOTIFICATIONS</code> (optional, requested contextually): lockscreen media controls and download progress on Android 13+.</li>
-        <li><code>SET_ALARM</code> (optional): export a downloaded episode as an alarm tone for your device's clock app.</li>
+        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: stream and download audio, and respect Wi-Fi or mobile data rules.</li>
+        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reliable background audio playback (released when playback is paused).</li>
+        <li><code>POST_NOTIFICATIONS</code> (optional, requested only when needed): lockscreen media controls and download progress on Android 13+.</li>
+        <li><code>com.android.alarm.permission.SET_ALARM</code> (optional; only used when alarm tone export is enabled): export a downloaded episode as an alarm tone for your device's clock app.</li>
       </ul>
 
       <h3>6. Contact</h3>
@@ -143,40 +180,41 @@
 
       <h3>1. Cero rastreo y cero telemetría</h3>
       <ul>
-        <li>RadioNook <strong>no incluye SDKs de analítica, rastreadores de fallos, publicidad ni cuentas de usuario</strong>.</li>
+        <li>RadioNook <strong>no incluye herramientas de analítica, rastreadores de fallos, publicidad ni cuentas de usuario</strong>.</li>
         <li>No recopilamos, almacenamos, vendemos ni compartimos datos personales.</li>
       </ul>
 
       <h3>2. Almacenamiento local en el dispositivo</h3>
       <ul>
-        <li>Tus suscripciones, progreso, cola de reproducción, marcadores, historial, descargas y ajustes se guardan exclusivamente en tu dispositivo (SQLite/Room y SharedPreferences).</li>
-        <li>Si añades feeds RSS privados con credenciales (HTTP Basic o Bearer), se cifran localmente con <strong>Android Keystore (AES-256-GCM)</strong>, solo se envían por HTTPS a su origen y prefijo configurados y nunca se reenvían tras redirecciones entre dominios.</li>
+        <li>Tus suscripciones, progreso, cola de reproducción, marcadores (cuando estén habilitados), historial, descargas y ajustes se guardan localmente en tu dispositivo.</li>
+        <li>Si añades feeds RSS privados con credenciales (opcional; aplica cuando los feeds RSS privados estén habilitados en tu versión), se cifran localmente en tu dispositivo con <strong>Android Keystore (AES-256-GCM)</strong>, solo se envían por HTTPS al dominio y la ruta configurados y nunca se reenvían tras redirecciones entre dominios.</li>
       </ul>
 
       <h3>3. Conexiones de red</h3>
       <ul>
         <li>La app solo se conecta a Internet para obtener contenido que tú buscas, escuchas, descargas o al que te suscribes directamente en feeds RSS, servidores de audio y directorios públicos abiertos:
           <ul>
-            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, Podcast Index (opcional)</li>
+            <li><strong>Podcasts:</strong> Apple / iTunes, fyyd, gPodder, Podcast Index (cuando se configura)</li>
             <li><strong>Radio en directo:</strong> Radio-Browser, SomaFM, Radio Paradise, Nightride FM, FIP y France Musique (Radio France), Radio Swiss (SRG SSR), KEXP, NTS Radio</li>
             <li><strong>Audiolibros de dominio público:</strong> LibriVox, Internet Archive, Legamus</li>
           </ul>
         </li>
-        <li>Estos servicios externos reciben los metadatos HTTP estándar (como tu dirección IP y el <code>User-Agent</code>) sujetos a sus propias políticas de privacidad.</li>
+        <li>Estos servicios externos reciben los metadatos HTTP estándar (como tu dirección IP y el identificador de la app <code>User-Agent</code>) sujetos a sus propias políticas de privacidad.</li>
       </ul>
 
-      <h3>4. Copias de seguridad y compartición</h3>
+      <h3>4. Copias de seguridad y uso compartido</h3>
       <ul>
-        <li>La copia automática opcional de Android y las exportaciones manuales JSON/OPML <strong>excluyen por defecto los feeds privados (<code>isPrivate = true</code>)</strong> para evitar fugas de tokens.</li>
-        <li>La opción Compartir envía la URL directa del recurso (RSS, stream, <code>archive.org/details/...</code> o audio <code>#t=</code>) y bloquea feeds privados.</li>
+        <li>La copia automática opcional de Android (a nivel del sistema operativo) incluye solo los archivos de ajustes y copia permitidos, y excluye por defecto los feeds marcados como privados.</li>
+        <li>Las exportaciones manuales JSON/OPML (cuando estén habilitadas en tu versión) excluyen también por defecto los feeds marcados como privados para no exponer credenciales privadas.</li>
+        <li>La opción Compartir genera la URL directa del feed, la emisión de radio, la página de archive.org o el punto exacto del audio, y bloquea los feeds privados cuando están habilitados.</li>
       </ul>
 
       <h3>5. Permisos</h3>
       <ul>
-        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: reproducir/descargar audio y respetar las reglas de Wi-Fi vs. datos móviles.</li>
-        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reproducción estable en segundo plano (liberado al pausar).</li>
-        <li><code>POST_NOTIFICATIONS</code> (opcional, contextual): controles de pantalla de bloqueo y progreso de descargas en Android 13+.</li>
-        <li><code>SET_ALARM</code> (opcional): exportar un episodio descargado como tono de alarma del reloj del sistema.</li>
+        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: reproducir y descargar audio, y respetar las reglas de Wi-Fi o datos móviles.</li>
+        <li><code>WAKE_LOCK</code> / <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: reproducción estable en segundo plano (se libera al pausar la reproducción).</li>
+        <li><code>POST_NOTIFICATIONS</code> (opcional, se solicita solo cuando hace falta): controles de pantalla de bloqueo y progreso de descargas en Android 13+.</li>
+        <li><code>com.android.alarm.permission.SET_ALARM</code> (opcional; solo se usa cuando la exportación como tono de alarma está habilitada): exportar un episodio descargado como tono de alarma del reloj del sistema.</li>
       </ul>
 
       <h3>6. Contacto</h3>
@@ -185,8 +223,53 @@
 
     <footer>
       <span>© 2026 RadioNook</span>
-      <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a>
+      <span>
+        <a href="index.html" id="foot-home">Home / <span lang="es">Inicio</span></a> ·
+        <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a>
+      </span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "radionook-lang";
+      function normalizeLang(value) {
+        if (!value) return null;
+        var lower = String(value).toLowerCase();
+        if (lower.indexOf("es") === 0) return "es";
+        if (lower.indexOf("en") === 0) return "en";
+        return null;
+      }
+      function setHomeTargets(lang) {
+        var target = lang === "es" ? "index.html?lang=es" : "index.html?lang=en";
+        document.getElementById("brand-link").href = target;
+        document.getElementById("nav-home").href = target;
+        document.getElementById("foot-home").href = target;
+      }
+      function detectLang() {
+        try {
+          var q = normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+          if (q) return q;
+        } catch (e) {}
+        var h = normalizeLang((window.location.hash || "").replace("#", ""));
+        if (h) return h;
+        try {
+          var s = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+          if (s) return s;
+        } catch (e) {}
+        return normalizeLang(navigator.language) || "en";
+      }
+      var initial = detectLang();
+      setHomeTargets(initial);
+      document.getElementById("jump-en").addEventListener("click", function () {
+        try { window.localStorage.setItem(STORAGE_KEY, "en"); } catch (e) {}
+        setHomeTargets("en");
+      });
+      document.getElementById("jump-es").addEventListener("click", function () {
+        try { window.localStorage.setItem(STORAGE_KEY, "es"); } catch (e) {}
+        setHomeTargets("es");
+      });
+    })();
+  </script>
 </body>
 </html>
