@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RadioNook — Podcasts, Live Radio &amp; Public-Domain Audiobooks</title>
   <meta name="description" content="Lightweight Android player for podcasts, live radio and public-domain audiobooks. Zero tracking, OLED black design, battery saver and Android Auto.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RadioNook — Podcasts, Live Radio &amp; Audiobooks">
+  <meta property="og:description" content="Lightweight Android player with zero tracking, OLED black design, battery saver, and Android Auto.">
+  <meta property="og:url" content="https://txacon.github.io/radionook/">
+  <meta property="og:image" content="https://txacon.github.io/radionook/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RadioNook — Podcasts, Live Radio &amp; Audiobooks">
+  <meta name="twitter:description" content="Lightweight Android player with zero tracking, OLED black design, battery saver, and Android Auto.">
+  <meta name="twitter:image" content="https://txacon.github.io/radionook/assets/img/og-image.png">
   <style>
     :root {
       --bg: #000000;
@@ -18,40 +28,63 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(ellipse 80% 45% at 50% 0%, #17151a 0%, var(--bg) 65%);
+      background: radial-gradient(ellipse 80% 42% at 50% 0%, #1a1614 0%, var(--bg) 62%);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
       min-height: 100vh;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 28px;
+      gap: 14px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
     .mark {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: radial-gradient(circle, #151519 0%, #000 100%);
       border: 1.5px solid var(--border);
       display: grid; place-items: center;
     }
-    .wordmark { font-size: 1.35rem; letter-spacing: -0.02em; }
+    .wordmark { font-size: 1.32rem; letter-spacing: -0.02em; }
     .wordmark .light { font-weight: 400; color: var(--text); }
     .wordmark .bold { font-weight: 700; color: var(--amber); }
+    .nav-group { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 18px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     nav a:hover { color: var(--amber); }
-    .hero { padding: 52px 0 36px; text-align: center; }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--amber);
+      color: #12100d;
+    }
+    .hero { padding: 48px 0 34px; text-align: center; }
     .badge {
       display: inline-block;
       background: var(--amber-soft);
@@ -61,19 +94,20 @@
       padding: 4px 14px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(1.95rem, 4.4vw, 2.95rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      max-width: 780px;
+      margin: 0 auto 14px;
     }
     .hero p {
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 28px;
-      font-size: 1.08rem;
+      max-width: 640px;
+      margin: 0 auto 26px;
+      font-size: 1.06rem;
     }
     .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
     .btn {
@@ -92,11 +126,71 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+
+    /* App Showcase */
+    .showcase { margin: 22px 0 42px; }
+    .shots {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shots::-webkit-scrollbar { height: 6px; }
+    .shots::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .shot-card {
+      flex: 0 0 220px;
+      scroll-snap-align: center;
+      text-align: center;
+    }
+    .phone-frame {
+      background: #09090b;
+      border: 1.5px solid #2c2c33;
+      border-radius: 26px;
+      padding: 7px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      background: #000;
+    }
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .shot-caption strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    @media (min-width: 600px) {
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        overflow-x: visible;
+      }
+      .shot-card { flex: none; max-width: 280px; margin: 0 auto; width: 100%; }
+    }
+    @media (min-width: 860px) {
+      .shots {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .shot-card { max-width: none; }
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 16px;
-      margin: 36px 0;
+      margin: 28px 0 12px;
     }
     .card {
       background: var(--surface);
@@ -105,18 +199,12 @@
       padding: 20px;
     }
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--amber);
       margin-bottom: 8px;
     }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .es-section {
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-    }
-    .es-section h2 { font-size: 1.45rem; margin-bottom: 10px; }
-    .es-section p { color: var(--muted); font-size: 0.97rem; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
     footer {
       margin-top: 48px;
       padding-top: 24px;
@@ -137,7 +225,7 @@
     <header>
       <a class="brand" href="index.html">
         <span class="mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 108 108" fill="none">
+          <svg width="23" height="23" viewBox="0 0 108 108" fill="none">
             <circle cx="54" cy="54" r="34" stroke="#2c2c33" stroke-width="3"/>
             <rect x="36" y="34" width="6" height="40" rx="3" fill="#f2a65a"/>
             <rect x="46" y="39" width="6" height="30" rx="3" fill="#f2a65a"/>
@@ -147,59 +235,213 @@
         </span>
         <span class="wordmark"><span class="light">Radio</span><span class="bold">Nook</span></span>
       </a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#espanol">Español</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="mailto:dmcdevapps@gmail.com">Support</a>
-      </nav>
+      <div class="nav-group">
+        <nav class="nav-group">
+          <a href="#preview" id="nav-preview">Preview</a>
+          <a href="#features" id="nav-features">Features</a>
+          <a href="privacy.html" id="nav-privacy">Privacy</a>
+          <a href="mailto:dmcdevapps@gmail.com" id="nav-support">Support</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
     </header>
 
     <main>
       <section class="hero">
-        <span class="badge">Zero Tracking · Android &amp; Android Auto</span>
-        <h1>Podcasts, Live Radio &amp; Audiobooks in one lightweight player.</h1>
-        <p>RadioNook brings together open podcast directories, curated live radio streams, and public-domain audiobooks — built for OLED screens, extreme battery efficiency, and real privacy.</p>
+        <span class="badge" id="hero-badge">Zero Tracking · Android &amp; Android Auto</span>
+        <h1 id="hero-title">Podcasts, Live Radio &amp; Audiobooks in one lightweight player.</h1>
+        <p id="hero-sub">RadioNook brings together open podcast directories, curated live radio streams, and public-domain audiobooks — built for OLED screens, extreme battery efficiency, and real privacy.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="privacy.html">Privacy Policy</a>
-          <a class="btn btn-secondary" href="mailto:dmcdevapps@gmail.com">Contact Support</a>
+          <a class="btn btn-primary" href="privacy.html" id="cta-privacy">Privacy Policy</a>
+          <a class="btn btn-secondary" href="mailto:dmcdevapps@gmail.com" id="cta-support">Contact Support</a>
+        </div>
+      </section>
+
+      <section id="preview" class="showcase" aria-label="App screenshots">
+        <div class="shots">
+          <figure class="shot-card">
+            <div class="phone-frame">
+              <img id="img-home" src="assets/img/en-home.webp" width="420" height="933" loading="lazy" alt="RadioNook Home library with podcasts, live radio and audiobooks">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-home-t">Unified Library</strong>
+              <span id="cap-home-d">Podcasts, live radio &amp; audiobooks</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="phone-frame">
+              <img id="img-player" src="assets/img/en-player.webp" width="420" height="933" loading="lazy" alt="RadioNook OLED black player screen with sleep timer and audio controls">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-player-t">OLED Player</strong>
+              <span id="cap-player-d">Ambient halo, speed &amp; sleep timer</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="phone-frame">
+              <img id="img-radio" src="assets/img/en-radio.webp" width="420" height="933" loading="lazy" alt="RadioNook Explore Live Radio showing FLAC and Hi-Fi stations">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-radio-t">Curated Live Radio</strong>
+              <span id="cap-radio-d">FLAC lossless &amp; Hi-Fi streams</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="phone-frame">
+              <img id="img-settings" src="assets/img/en-settings.webp" width="420" height="933" loading="lazy" alt="RadioNook Settings showing zero tracking and battery efficiency controls">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-settings-t">Battery &amp; Privacy</strong>
+              <span id="cap-settings-d">Wi-Fi rules &amp; zero tracking</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="features" class="grid">
         <article class="card">
-          <h2>Privacy by Design</h2>
-          <p>No analytics SDKs, no ads, no crash-reporting trackers, and no user accounts. Subscriptions, history, and downloads stay strictly on your device.</p>
+          <h2 id="f1-t">Privacy by Design</h2>
+          <p id="f1-d">No analytics SDKs, no crash-reporting trackers, no ads, and no user accounts. Subscriptions, history, and downloads stay strictly on your device.</p>
         </article>
         <article class="card">
-          <h2>Podcasts, Radio &amp; Audiobooks</h2>
-          <p>Browse 15 open legal directories including Apple/iTunes, fyyd, gPodder, Radio-Browser, SomaFM, Radio Paradise, LibriVox, Internet Archive, and Legamus.</p>
+          <h2 id="f2-t">15 Open Legal Sources</h2>
+          <p id="f2-d">Apple / iTunes, fyyd, gPodder, optional Podcast Index, Radio-Browser, SomaFM, Radio Paradise, LibriVox, Internet Archive, and Legamus.</p>
         </article>
         <article class="card">
-          <h2>Battery &amp; Data Friendly</h2>
-          <p>Single persistent ExoPlayer engine, Wi-Fi-only rules, smart wake-lock release when paused, offline downloads, and true OLED Black theme.</p>
+          <h2 id="f3-t">Battery &amp; Data Friendly</h2>
+          <p id="f3-d">Single persistent ExoPlayer engine, Wi-Fi-only rules, smart wake-lock release when paused, offline downloads, and true OLED Black theme.</p>
         </article>
         <article class="card">
-          <h2>Android Auto &amp; 12 Languages</h2>
-          <p>Ready for the car with MediaLibraryService, lockscreen controls, home widget, sleep timer, chapters, bookmarks, and 12 localized languages including Arabic RTL.</p>
+          <h2 id="f4-t">Android Auto &amp; 12 Languages</h2>
+          <p id="f4-d">Ready for the car with MediaLibraryService, lockscreen controls, home widget, sleep timer, chapters, bookmarks, and Arabic RTL support.</p>
         </article>
-      </section>
-
-      <section id="espanol" class="es-section">
-        <h2>RadioNook en Español</h2>
-        <p><strong>RadioNook</strong> es un reproductor Android nativo, ligero y sin rastreadores para escuchar <strong>podcasts, radio en directo y audiolibros de dominio público</strong> desde un solo lugar.</p>
-        <p>Diseñada con tema <strong>OLED negro puro</strong>, bajo consumo de batería, modo offline, controles para <strong>Android Auto</strong>, temporizador de sueño, capítulos, marcadores e interfaz disponible en 12 idiomas. Todo se guarda localmente en tu dispositivo sin cuentas ni publicidad.</p>
-        <p><a href="privacy.html#es" style="color: var(--amber);">Leer la Política de Privacidad en Español →</a></p>
       </section>
     </main>
 
     <footer>
       <span>© 2026 RadioNook</span>
       <span>
-        <a href="privacy.html">Privacy Policy / Privacidad</a> ·
+        <a href="privacy.html" id="foot-privacy">Privacy Policy</a> ·
         <a href="mailto:dmcdevapps@gmail.com">dmcdevapps@gmail.com</a>
       </span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var copy = {
+        en: {
+          htmlLang: "en",
+          navPreview: "Preview",
+          navFeatures: "Features",
+          navPrivacy: "Privacy",
+          navSupport: "Support",
+          heroBadge: "Zero Tracking · Android & Android Auto",
+          heroTitle: "Podcasts, Live Radio & Audiobooks in one lightweight player.",
+          heroSub: "RadioNook brings together open podcast directories, curated live radio streams, and public-domain audiobooks — built for OLED screens, extreme battery efficiency, and real privacy.",
+          ctaPrivacy: "Privacy Policy",
+          ctaPrivacyHref: "privacy.html",
+          ctaSupport: "Contact Support",
+          shots: [
+            ["img-home", "assets/img/en-home.webp", "RadioNook Home library with podcasts, live radio and audiobooks"],
+            ["img-player", "assets/img/en-player.webp", "RadioNook OLED black player screen with sleep timer and audio controls"],
+            ["img-radio", "assets/img/en-radio.webp", "RadioNook Explore Live Radio showing FLAC and Hi-Fi stations"],
+            ["img-settings", "assets/img/en-settings.webp", "RadioNook Settings showing zero tracking and battery efficiency controls"]
+          ],
+          caps: [
+            ["cap-home-t", "Unified Library", "cap-home-d", "Podcasts, live radio & audiobooks"],
+            ["cap-player-t", "OLED Player", "cap-player-d", "Ambient halo, speed & sleep timer"],
+            ["cap-radio-t", "Curated Live Radio", "cap-radio-d", "FLAC lossless & Hi-Fi streams"],
+            ["cap-settings-t", "Battery & Privacy", "cap-settings-d", "Wi-Fi rules & zero tracking"]
+          ],
+          feats: [
+            ["f1-t", "Privacy by Design", "f1-d", "No analytics SDKs, no crash-reporting trackers, no ads, and no user accounts. Subscriptions, history, and downloads stay strictly on your device."],
+            ["f2-t", "15 Open Legal Sources", "f2-d", "Apple / iTunes, fyyd, gPodder, optional Podcast Index, Radio-Browser, SomaFM, Radio Paradise, LibriVox, Internet Archive, and Legamus."],
+            ["f3-t", "Battery & Data Friendly", "f3-d", "Single persistent ExoPlayer engine, Wi-Fi-only rules, smart wake-lock release when paused, offline downloads, and true OLED Black theme."],
+            ["f4-t", "Android Auto & 12 Languages", "f4-d", "Ready for the car with MediaLibraryService, lockscreen controls, home widget, sleep timer, chapters, bookmarks, and Arabic RTL support."]
+          ],
+          footPrivacy: "Privacy Policy"
+        },
+        es: {
+          htmlLang: "es",
+          navPreview: "Capturas",
+          navFeatures: "Funciones",
+          navPrivacy: "Privacidad",
+          navSupport: "Soporte",
+          heroBadge: "Cero rastreo · Android y Android Auto",
+          heroTitle: "Podcasts, radio en directo y audiolibros en un reproductor ligero.",
+          heroSub: "RadioNook reúne directorios abiertos de podcasts, emisoras curadas de radio en directo y audiolibros de dominio público, diseñada para pantallas OLED, ahorro de batería y privacidad real.",
+          ctaPrivacy: "Política de Privacidad",
+          ctaPrivacyHref: "privacy.html#es",
+          ctaSupport: "Contactar soporte",
+          shots: [
+            ["img-home", "assets/img/es-home.webp", "Inicio de RadioNook con podcasts, radio en directo y audiolibros"],
+            ["img-player", "assets/img/es-player.webp", "Reproductor OLED negro de RadioNook con temporizador y controles"],
+            ["img-radio", "assets/img/es-radio.webp", "Explorar Radio en RadioNook con emisoras FLAC y Hi-Fi"],
+            ["img-settings", "assets/img/es-settings.webp", "Ajustes de RadioNook con cero rastreo y ahorro de batería"]
+          ],
+          caps: [
+            ["cap-home-t", "Biblioteca unificada", "cap-home-d", "Podcasts, radio y audiolibros"],
+            ["cap-player-t", "Reproductor OLED", "cap-player-d", "Halo ámbar, velocidad y temporizador"],
+            ["cap-radio-t", "Radio en directo", "cap-radio-d", "Emisoras FLAC sin pérdida y Hi-Fi"],
+            ["cap-settings-t", "Batería y privacidad", "cap-settings-d", "Reglas Wi-Fi y cero rastreo"]
+          ],
+          feats: [
+            ["f1-t", "Privacidad real", "f1-d", "Sin SDKs de analítica, sin rastreadores de fallos, sin publicidad ni cuentas de usuario. Tus suscripciones, historial y descargas se quedan en tu dispositivo."],
+            ["f2-t", "15 fuentes abiertas", "f2-d", "Apple / iTunes, fyyd, gPodder, Podcast Index opcional, Radio-Browser, SomaFM, Radio Paradise, LibriVox, Internet Archive y Legamus."],
+            ["f3-t", "Batería y datos", "f3-d", "Motor ExoPlayer persistente, reglas de solo Wi-Fi, liberación del WakeLock al pausar, descargas offline y tema OLED negro puro."],
+            ["f4-t", "Android Auto y 12 idiomas", "f4-d", "Lista para el coche con MediaLibraryService, controles en bloqueo, widget, temporizador, capítulos, marcadores y soporte árabe RTL."]
+          ],
+          footPrivacy: "Política de Privacidad"
+        }
+      };
+
+      function apply(lang) {
+        var c = copy[lang] || copy.en;
+        document.documentElement.lang = c.htmlLang;
+        document.getElementById("nav-preview").textContent = c.navPreview;
+        document.getElementById("nav-features").textContent = c.navFeatures;
+        document.getElementById("nav-privacy").textContent = c.navPrivacy;
+        document.getElementById("nav-privacy").href = c.ctaPrivacyHref;
+        document.getElementById("nav-support").textContent = c.navSupport;
+        document.getElementById("hero-badge").textContent = c.heroBadge;
+        document.getElementById("hero-title").textContent = c.heroTitle;
+        document.getElementById("hero-sub").textContent = c.heroSub;
+        document.getElementById("cta-privacy").textContent = c.ctaPrivacy;
+        document.getElementById("cta-privacy").href = c.ctaPrivacyHref;
+        document.getElementById("cta-support").textContent = c.ctaSupport;
+        document.getElementById("foot-privacy").textContent = c.footPrivacy;
+        document.getElementById("foot-privacy").href = c.ctaPrivacyHref;
+        c.shots.forEach(function (s) {
+          var el = document.getElementById(s[0]);
+          el.src = s[1];
+          el.alt = s[2];
+        });
+        c.caps.forEach(function (k) {
+          document.getElementById(k[0]).textContent = k[1];
+          document.getElementById(k[2]).textContent = k[3];
+        });
+        c.feats.forEach(function (f) {
+          document.getElementById(f[0]).textContent = f[1];
+          document.getElementById(f[2]).textContent = f[3];
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          apply(btn.getAttribute("data-lang"));
+        });
+      });
+
+      var userLang = (navigator.language || "").toLowerCase();
+      if (userLang.indexOf("es") === 0) apply("es");
+    })();
+  </script>
 </body>
 </html>
