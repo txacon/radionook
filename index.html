@@ -93,7 +93,7 @@
       color: #12100d;
     }
     .lang-btn:focus-visible { border-radius: 999px; }
-    .hero { padding: 48px 0 34px; text-align: center; }
+    .hero { padding: 48px 0 28px; text-align: center; }
     .badge {
       display: inline-block;
       background: var(--amber-soft);
@@ -135,6 +135,36 @@
       background: var(--surface-elev);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    /* Key Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 6px 0 30px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .stat-val {
+      display: block;
+      font-size: clamp(1.28rem, 2.5vw, 1.62rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--amber);
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
     }
 
     /* App Showcase */
@@ -193,6 +223,10 @@
         overflow-x: visible;
       }
       .shot-card { flex: none; max-width: 280px; margin: 0 auto; width: 100%; }
+      .stats-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -204,7 +238,7 @@
       }
       .shot-card { max-width: none; }
       .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -220,6 +254,92 @@
       margin-bottom: 8px;
     }
     .card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Languages Section */
+    .lang-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .section-head h2 {
+      font-size: 1.18rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+      list-style: none;
+    }
+    .lang-pill {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 32px;
+    }
+    .faq-section h2 {
+      font-size: 1.18rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      color: var(--amber);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      border-top: 1px solid rgba(44, 44, 51, 0.55);
+      padding-top: 12px;
+    }
 
     footer {
       margin-top: 48px;
@@ -255,6 +375,7 @@
         <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
           <a href="#preview" id="nav-preview">Preview</a>
           <a href="#features" id="nav-features">Features</a>
+          <a href="#faq" id="nav-faq">FAQ</a>
           <a href="privacy.html?lang=en#en" id="nav-privacy">Privacy</a>
           <a href="mailto:dmcdevapps@gmail.com" id="nav-support">Support</a>
         </nav>
@@ -273,6 +394,25 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="privacy.html?lang=en#en" id="cta-privacy">Privacy Policy</a>
           <a class="btn btn-secondary" href="mailto:dmcdevapps@gmail.com" id="cta-support">Contact Support</a>
+        </div>
+      </section>
+
+      <section id="stats" class="stats-strip" aria-label="Key highlights">
+        <div class="stat-card">
+          <span class="stat-val" id="s1-v">~3.2 MB</span>
+          <span class="stat-label" id="s1-l">Lightweight native app</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="s2-v">0</span>
+          <span class="stat-label" id="s2-l">Ads, accounts &amp; trackers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="s3-v">12</span>
+          <span class="stat-label" id="s3-l">Interface languages + RTL</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="s4-v">15</span>
+          <span class="stat-label" id="s4-l">Open public audio sources</span>
         </div>
       </section>
 
@@ -323,17 +463,64 @@
           <p id="f1-d">No analytics tools, no crash trackers, no ads, and no user accounts. Subscriptions, history, and downloads stay locally on your device (unless you enable Android device backup).</p>
         </article>
         <article class="card">
-          <h2 id="f2-t">15 Open Public Sources</h2>
-          <p id="f2-d">Apple / iTunes, fyyd, gPodder, Podcast Index (when configured), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP &amp; France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive, and Legamus.</p>
+          <h2 id="f2-t">Smart Download Storage</h2>
+          <p id="f2-d">Auto mode adapts to your free space and always reserves at least 512 MB free so your phone never fills up. Optional 500 MB–10 GB fixed limits and auto-delete for played episodes.</p>
         </article>
         <article class="card">
-          <h2 id="f3-t">Battery &amp; Data Friendly</h2>
-          <p id="f3-d">Lightweight background playback engine, Wi-Fi-only rules, automatic power release when paused, offline downloads, and true OLED Black theme.</p>
+          <h2 id="f3-t">15 Open Public Sources</h2>
+          <p id="f3-d">Apple / iTunes, fyyd, gPodder, Podcast Index (when configured), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP &amp; France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive, and Legamus.</p>
         </article>
         <article class="card">
-          <h2 id="f4-t">Android Auto &amp; 12 Languages</h2>
-          <p id="f4-d">Ready for the car with Android Auto, lockscreen controls, home screen widget, sleep timer, chapters, Listen Later queue, and Arabic RTL support.</p>
+          <h2 id="f4-t">Battery, Data &amp; OLED Themes</h2>
+          <p id="f4-d">Low-power audio chip support, Wi-Fi-only rules, optional mobile streaming block, true OLED Black, Warm Light, and System themes.</p>
         </article>
+        <article class="card">
+          <h2 id="f5-t">Listen Without Clutter</h2>
+          <p id="f5-d">Preview episodes without subscribing, use the Listen Later queue, filter shows (All, Unplayed, Downloaded), search your offline library instantly, and share direct timestamp links.</p>
+        </article>
+        <article class="card">
+          <h2 id="f6-t">Car, Widget &amp; Daily Controls</h2>
+          <p id="f6-d">Ready for the road with Android Auto, lockscreen controls, home screen widget, adjustable speed, chapters, and a sleep timer with smooth fade-out.</p>
+        </article>
+      </section>
+
+      <section id="languages" class="lang-section" aria-label="Supported languages">
+        <div class="section-head">
+          <h2 id="lang-sec-t">12 Interface Languages &amp; Content Filters</h2>
+          <p id="lang-sec-d">Use RadioNook in your own language (independently of system language on Android 13+) and filter podcasts, live radio, and audiobooks in Explore by content language.</p>
+        </div>
+        <ul class="lang-pills">
+          <li class="lang-pill" lang="es">Español</li>
+          <li class="lang-pill" lang="en">English</li>
+          <li class="lang-pill" lang="pt">Português</li>
+          <li class="lang-pill" lang="fr">Français</li>
+          <li class="lang-pill" lang="de">Deutsch</li>
+          <li class="lang-pill" lang="it">Italiano</li>
+          <li class="lang-pill" lang="pl">Polski</li>
+          <li class="lang-pill" lang="tr">Türkçe</li>
+          <li class="lang-pill" lang="id">Bahasa Indonesia</li>
+          <li class="lang-pill" lang="hi">हिन्दी</li>
+          <li class="lang-pill" lang="ja">日本語</li>
+          <li class="lang-pill" lang="ar" dir="rtl">العربية (RTL)</li>
+        </ul>
+      </section>
+
+      <section id="faq" class="faq-section" aria-label="Frequently asked questions">
+        <h2 id="faq-sec-t">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary id="q1-t">Is RadioNook free, ad-free, and account-free?</summary>
+            <p id="q1-d">Yes. RadioNook is free to use with zero ads, zero tracking, zero analytics tools, and no sign-up or user account required.</p>
+          </details>
+          <details class="faq-item">
+            <summary id="q2-t">Will downloaded episodes fill up my phone storage?</summary>
+            <p id="q2-d">No. Auto limit is enabled by default: it adapts to available space (up to 15%, capped at 4 GB) while always keeping at least 512 MB free. You can also pick a fixed cap (500 MB–10 GB), and played downloads clean up automatically.</p>
+          </details>
+          <details class="faq-item">
+            <summary id="q3-t">Does it work offline and in the car with Android Auto?</summary>
+            <p id="q3-d">Yes. Downloaded episodes play completely offline, you can block streaming on mobile data if needed, and Android Auto gives direct access to Recent, Podcasts, Radio, Queue, and Featured Radio.</p>
+          </details>
+        </div>
       </section>
     </main>
 
@@ -356,10 +543,14 @@
           metaDesc: "Lightweight Android player for podcasts, live radio and public-domain audiobooks. Zero tracking, OLED black design, battery efficiency and Android Auto.",
           primaryNavAria: "Primary navigation",
           langGroupAria: "Language",
+          statsAria: "Key highlights",
           showcaseAria: "App screenshots",
+          languagesAria: "Supported languages",
+          faqAria: "Frequently asked questions",
           brandHref: "index.html?lang=en",
           navPreview: "Preview",
           navFeatures: "Features",
+          navFaq: "FAQ",
           navPrivacy: "Privacy",
           navSupport: "Support",
           heroBadge: "Zero Tracking · Android & Android Auto",
@@ -368,6 +559,12 @@
           ctaPrivacy: "Privacy Policy",
           ctaPrivacyHref: "privacy.html?lang=en#en",
           ctaSupport: "Contact Support",
+          stats: [
+            ["s1-v", "~3.2 MB", "s1-l", "Lightweight native app"],
+            ["s2-v", "0", "s2-l", "Ads, accounts & trackers"],
+            ["s3-v", "12", "s3-l", "Interface languages + RTL"],
+            ["s4-v", "15", "s4-l", "Open public audio sources"]
+          ],
           shots: [
             ["img-home", "assets/img/en-home.webp", "RadioNook Home library with podcasts, live radio and audiobooks"],
             ["img-player", "assets/img/en-player.webp", "RadioNook OLED black player screen with sleep timer and audio controls"],
@@ -382,9 +579,19 @@
           ],
           feats: [
             ["f1-t", "Privacy by Design", "f1-d", "No analytics tools, no crash trackers, no ads, and no user accounts. Subscriptions, history, and downloads stay locally on your device (unless you enable Android device backup)."],
-            ["f2-t", "15 Open Public Sources", "f2-d", "Apple / iTunes, fyyd, gPodder, Podcast Index (when configured), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP & France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive, and Legamus."],
-            ["f3-t", "Battery & Data Friendly", "f3-d", "Lightweight background playback engine, Wi-Fi-only rules, automatic power release when paused, offline downloads, and true OLED Black theme."],
-            ["f4-t", "Android Auto & 12 Languages", "f4-d", "Ready for the car with Android Auto, lockscreen controls, home screen widget, sleep timer, chapters, Listen Later queue, and Arabic RTL support."]
+            ["f2-t", "Smart Download Storage", "f2-d", "Auto mode adapts to your free space and always reserves at least 512 MB free so your phone never fills up. Optional 500 MB–10 GB fixed limits and auto-delete for played episodes."],
+            ["f3-t", "15 Open Public Sources", "f3-d", "Apple / iTunes, fyyd, gPodder, Podcast Index (when configured), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP & France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive, and Legamus."],
+            ["f4-t", "Battery, Data & OLED Themes", "f4-d", "Low-power audio chip support, Wi-Fi-only rules, optional mobile streaming block, true OLED Black, Warm Light, and System themes."],
+            ["f5-t", "Listen Without Clutter", "f5-d", "Preview episodes without subscribing, use the Listen Later queue, filter shows (All, Unplayed, Downloaded), search your offline library instantly, and share direct timestamp links."],
+            ["f6-t", "Car, Widget & Daily Controls", "f6-d", "Ready for the road with Android Auto, lockscreen controls, home screen widget, adjustable speed, chapters, and a sleep timer with smooth fade-out."]
+          ],
+          langSecTitle: "12 Interface Languages & Content Filters",
+          langSecDesc: "Use RadioNook in your own language (independently of system language on Android 13+) and filter podcasts, live radio, and audiobooks in Explore by content language.",
+          faqTitle: "Frequently Asked Questions",
+          faqs: [
+            ["q1-t", "Is RadioNook free, ad-free, and account-free?", "q1-d", "Yes. RadioNook is free to use with zero ads, zero tracking, zero analytics tools, and no sign-up or user account required."],
+            ["q2-t", "Will downloaded episodes fill up my phone storage?", "q2-d", "No. Auto limit is enabled by default: it adapts to available space (up to 15%, capped at 4 GB) while always keeping at least 512 MB free. You can also pick a fixed cap (500 MB–10 GB), and played downloads clean up automatically."],
+            ["q3-t", "Does it work offline and in the car with Android Auto?", "q3-d", "Yes. Downloaded episodes play completely offline, you can block streaming on mobile data if needed, and Android Auto gives direct access to Recent, Podcasts, Radio, Queue, and Featured Radio."]
           ],
           footPrivacy: "Privacy Policy"
         },
@@ -394,10 +601,14 @@
           metaDesc: "Reproductor ligero para Android de podcasts, radio en directo y audiolibros de dominio público. Cero rastreo, diseño OLED negro, ahorro de batería y Android Auto.",
           primaryNavAria: "Navegación principal",
           langGroupAria: "Idioma",
+          statsAria: "Cifras clave",
           showcaseAria: "Capturas de pantalla de la app",
+          languagesAria: "Idiomas disponibles",
+          faqAria: "Preguntas frecuentes",
           brandHref: "index.html?lang=es",
           navPreview: "Capturas",
           navFeatures: "Funciones",
+          navFaq: "Preguntas",
           navPrivacy: "Privacidad",
           navSupport: "Soporte",
           heroBadge: "Cero rastreo · Android y Android Auto",
@@ -406,6 +617,12 @@
           ctaPrivacy: "Política de privacidad",
           ctaPrivacyHref: "privacy.html?lang=es#es",
           ctaSupport: "Contactar con soporte",
+          stats: [
+            ["s1-v", "~3,2 MB", "s1-l", "App nativa ultraligera"],
+            ["s2-v", "0", "s2-l", "Anuncios, cuentas ni rastreo"],
+            ["s3-v", "12", "s3-l", "Idiomas de interfaz + RTL"],
+            ["s4-v", "15", "s4-l", "Fuentes públicas de audio"]
+          ],
           shots: [
             ["img-home", "assets/img/es-home.webp", "Inicio de RadioNook con podcasts, radio en directo y audiolibros"],
             ["img-player", "assets/img/es-player.webp", "Reproductor OLED negro de RadioNook con temporizador y controles"],
@@ -420,9 +637,19 @@
           ],
           feats: [
             ["f1-t", "Privacidad real", "f1-d", "Sin herramientas de analítica, sin rastreadores de fallos, sin publicidad ni cuentas de usuario. Tus suscripciones, historial y descargas se guardan en tu dispositivo (salvo si activas la copia de Android)."],
-            ["f2-t", "15 fuentes públicas abiertas", "f2-d", "Apple / iTunes, fyyd, gPodder, Podcast Index (cuando se configura), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP y France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive y Legamus."],
-            ["f3-t", "Batería y datos", "f3-d", "Reproducción ligera en segundo plano, reglas de solo Wi-Fi, liberación automática de energía al pausar, descargas sin conexión y tema negro puro OLED."],
-            ["f4-t", "Android Auto y 12 idiomas", "f4-d", "Compatible con Android Auto, controles en la pantalla de bloqueo, widget de inicio, temporizador, capítulos, cola «Escuchar luego» y soporte árabe (RTL)."]
+            ["f2-t", "Espacio inteligente para descargas", "f2-d", "El modo Auto se adapta a tu espacio libre y reserva siempre al menos 512 MB libres para no llenar el móvil. Topes fijos opcionales de 500 MB a 10 GB y borrado automático al terminar un episodio."],
+            ["f3-t", "15 fuentes públicas abiertas", "f3-d", "Apple / iTunes, fyyd, gPodder, Podcast Index (cuando se configura), Radio-Browser, SomaFM, Radio Paradise, Nightride FM, Radio France (FIP y France Musique), Radio Swiss, KEXP, NTS Radio, LibriVox, Internet Archive y Legamus."],
+            ["f4-t", "Batería, datos y temas OLED", "f4-d", "Soporte para el chip de audio de bajo consumo, reglas de solo Wi-Fi, bloqueo opcional de streaming en datos móviles y temas negro puro OLED, claro cálido y sistema."],
+            ["f5-t", "Escucha sin ruido ni compromiso", "f5-d", "Preescucha episodios sin suscribirte, usa la cola «Escuchar luego», filtra cada programa (Todos, No reproducidos, Descargados), busca sin conexión al instante y comparte enlaces con marca de tiempo."],
+            ["f6-t", "Coche, widget y uso diario", "f6-d", "Lista para el coche con Android Auto, controles en la pantalla de bloqueo, widget de inicio, velocidad ajustable, capítulos y temporizador de sueño con fundido de salida."]
+          ],
+          langSecTitle: "12 idiomas de interfaz y filtros de contenido",
+          langSecDesc: "Usa RadioNook en tu idioma (de forma independiente al del sistema en Android 13+) y filtra podcasts, radio en directo y audiolibros en Explorar por el idioma del contenido.",
+          faqTitle: "Preguntas frecuentes",
+          faqs: [
+            ["q1-t", "¿Es gratis y sin anuncios ni registro?", "q1-d", "Sí. RadioNook es gratuita, sin anuncios, sin rastreo, sin herramientas de analítica y no pide crear cuenta ni iniciar sesión."],
+            ["q2-t", "¿Llenará las descargas el almacenamiento de mi móvil?", "q2-d", "No. El límite Auto viene activado por defecto: se adapta al espacio libre (hasta el 15%, con tope de 4 GB) y deja siempre al menos 512 MB libres. También puedes elegir un límite fijo (500 MB–10 GB) y se borran automáticamente los episodios ya escuchados."],
+            ["q3-t", "¿Funciona sin conexión y en el coche (Android Auto)?", "q3-d", "Sí. Los episodios descargados se escuchan totalmente sin conexión, puedes bloquear el streaming con datos móviles si lo necesitas y Android Auto da acceso directo a Recientes, Podcasts, Radio, Cola y Emisoras destacadas."]
           ],
           footPrivacy: "Política de privacidad"
         }
@@ -460,10 +687,14 @@
         if (metaDesc) metaDesc.setAttribute("content", c.metaDesc);
         document.getElementById("primary-nav").setAttribute("aria-label", c.primaryNavAria);
         document.getElementById("lang-group").setAttribute("aria-label", c.langGroupAria);
+        document.getElementById("stats").setAttribute("aria-label", c.statsAria);
         document.getElementById("preview").setAttribute("aria-label", c.showcaseAria);
+        document.getElementById("languages").setAttribute("aria-label", c.languagesAria);
+        document.getElementById("faq").setAttribute("aria-label", c.faqAria);
         document.getElementById("brand-link").href = c.brandHref;
         document.getElementById("nav-preview").textContent = c.navPreview;
         document.getElementById("nav-features").textContent = c.navFeatures;
+        document.getElementById("nav-faq").textContent = c.navFaq;
         document.getElementById("nav-privacy").textContent = c.navPrivacy;
         document.getElementById("nav-privacy").href = c.ctaPrivacyHref;
         document.getElementById("nav-support").textContent = c.navSupport;
@@ -475,6 +706,10 @@
         document.getElementById("cta-support").textContent = c.ctaSupport;
         document.getElementById("foot-privacy").textContent = c.footPrivacy;
         document.getElementById("foot-privacy").href = c.ctaPrivacyHref;
+        c.stats.forEach(function (st) {
+          document.getElementById(st[0]).textContent = st[1];
+          document.getElementById(st[2]).textContent = st[3];
+        });
         c.shots.forEach(function (s) {
           var el = document.getElementById(s[0]);
           if (el.getAttribute("src") !== s[1]) el.src = s[1];
@@ -487,6 +722,13 @@
         c.feats.forEach(function (f) {
           document.getElementById(f[0]).textContent = f[1];
           document.getElementById(f[2]).textContent = f[3];
+        });
+        document.getElementById("lang-sec-t").textContent = c.langSecTitle;
+        document.getElementById("lang-sec-d").textContent = c.langSecDesc;
+        document.getElementById("faq-sec-t").textContent = c.faqTitle;
+        c.faqs.forEach(function (q) {
+          document.getElementById(q[0]).textContent = q[1];
+          document.getElementById(q[2]).textContent = q[3];
         });
         document.querySelectorAll(".lang-btn").forEach(function (btn) {
           var active = btn.getAttribute("data-lang") === resolved;
