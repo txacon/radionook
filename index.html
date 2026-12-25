@@ -209,6 +209,43 @@
       font-size: 0.93rem;
       font-weight: 600;
     }
+    /* Car / Android Auto Showcase */
+    .car-showcase {
+      margin: 18px 0 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .car-showcase .badge { margin-bottom: 12px; }
+    .car-shots {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .car-shot-card { text-align: center; }
+    .car-frame {
+      background: #09090b;
+      border: 1.5px solid #2c2c33;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .car-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+      background: #000;
+    }
+    @media (min-width: 700px) {
+      .car-shots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -227,7 +264,44 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
       }
-      .grid {
+      /* Car / Android Auto Showcase */
+    .car-showcase {
+      margin: 18px 0 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .car-showcase .badge { margin-bottom: 12px; }
+    .car-shots {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .car-shot-card { text-align: center; }
+    .car-frame {
+      background: #09090b;
+      border: 1.5px solid #2c2c33;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .car-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+      background: #000;
+    }
+    @media (min-width: 700px) {
+      .car-shots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -237,7 +311,44 @@
         gap: 18px;
       }
       .shot-card { max-width: none; }
-      .grid {
+      /* Car / Android Auto Showcase */
+    .car-showcase {
+      margin: 18px 0 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .car-showcase .badge { margin-bottom: 12px; }
+    .car-shots {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .car-shot-card { text-align: center; }
+    .car-frame {
+      background: #09090b;
+      border: 1.5px solid #2c2c33;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .car-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+      background: #000;
+    }
+    @media (min-width: 700px) {
+      .car-shots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -457,6 +568,34 @@
         </div>
       </section>
 
+      <section id="car-preview" class="car-showcase" aria-label="Android Auto and car display screenshots">
+        <div class="section-head">
+          <span class="badge" id="car-badge">Android Auto &amp; Car Display</span>
+          <h2 id="car-title">Ready for the Road</h2>
+          <p id="car-sub">Browse Recent, Podcasts, Live Radio, and Queue right from your car screen with driver-friendly controls and steering-wheel media keys.</p>
+        </div>
+        <div class="car-shots">
+          <figure class="car-shot-card">
+            <div class="car-frame">
+              <img id="img-auto-browse" src="assets/img/en-auto-browse.webp" width="960" height="533" loading="lazy" alt="RadioNook car display library with Recent, Podcasts, Radio and Queue tabs">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-auto-browse-t">Car Library</strong>
+              <span id="cap-auto-browse-d">Recent, Podcasts, Live Radio &amp; Queue</span>
+            </figcaption>
+          </figure>
+          <figure class="car-shot-card">
+            <div class="car-frame">
+              <img id="img-auto-player" src="assets/img/en-auto-player.webp" width="960" height="533" loading="lazy" alt="RadioNook Now Playing screen on a car infotainment display with transport controls">
+            </div>
+            <figcaption class="shot-caption">
+              <strong id="cap-auto-player-t">Now Playing in the Car</strong>
+              <span id="cap-auto-player-d">Clear metadata &amp; driver-safe controls</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="features" class="grid">
         <article class="card">
           <h2 id="f1-t">Privacy by Design</h2>
@@ -545,6 +684,10 @@
           langGroupAria: "Language",
           statsAria: "Key highlights",
           showcaseAria: "App screenshots",
+          carShowcaseAria: "Android Auto and car display screenshots",
+          carBadge: "Android Auto & Car Display",
+          carTitle: "Ready for the Road",
+          carSub: "Browse Recent, Podcasts, Live Radio, and Queue right from your car screen with driver-friendly controls and steering-wheel media keys.",
           languagesAria: "Supported languages",
           faqAria: "Frequently asked questions",
           brandHref: "index.html?lang=en",
@@ -569,13 +712,17 @@
             ["img-home", "assets/img/en-home.webp", "RadioNook Home library with podcasts, live radio and audiobooks"],
             ["img-player", "assets/img/en-player.webp", "RadioNook OLED black player screen with sleep timer and audio controls"],
             ["img-radio", "assets/img/en-radio.webp", "RadioNook Explore Live Radio showing FLAC and Hi-Fi stations"],
-            ["img-settings", "assets/img/en-settings.webp", "RadioNook Settings showing zero tracking and battery efficiency controls"]
+            ["img-settings", "assets/img/en-settings.webp", "RadioNook Settings showing zero tracking and battery efficiency controls"],
+            ["img-auto-browse", "assets/img/en-auto-browse.webp", "RadioNook car display library with Recent, Podcasts, Radio and Queue tabs"],
+            ["img-auto-player", "assets/img/en-auto-player.webp", "RadioNook Now Playing screen on a car infotainment display with transport controls"]
           ],
           caps: [
             ["cap-home-t", "Unified Library", "cap-home-d", "Podcasts, live radio & audiobooks"],
             ["cap-player-t", "OLED Player", "cap-player-d", "Ambient halo, speed & sleep timer"],
             ["cap-radio-t", "Live Radio", "cap-radio-d", "FLAC lossless & Hi-Fi streams"],
-            ["cap-settings-t", "Battery & Privacy", "cap-settings-d", "Wi-Fi rules & zero tracking"]
+            ["cap-settings-t", "Battery & Privacy", "cap-settings-d", "Wi-Fi rules & zero tracking"],
+            ["cap-auto-browse-t", "Car Library", "cap-auto-browse-d", "Recent, Podcasts, Live Radio & Queue"],
+            ["cap-auto-player-t", "Now Playing in the Car", "cap-auto-player-d", "Clear metadata & driver-safe controls"]
           ],
           feats: [
             ["f1-t", "Privacy by Design", "f1-d", "No analytics tools, no crash trackers, no ads, and no user accounts. Subscriptions, history, and downloads stay locally on your device (unless you enable Android device backup)."],
@@ -603,6 +750,10 @@
           langGroupAria: "Idioma",
           statsAria: "Cifras clave",
           showcaseAria: "Capturas de pantalla de la app",
+          carShowcaseAria: "Capturas de Android Auto y pantalla de coche",
+          carBadge: "Android Auto y pantalla de coche",
+          carTitle: "Lista para la carretera",
+          carSub: "Explora Recientes, Podcasts, Radios y Cola desde la pantalla del coche con controles claros y mandos al volante.",
           languagesAria: "Idiomas disponibles",
           faqAria: "Preguntas frecuentes",
           brandHref: "index.html?lang=es",
@@ -627,13 +778,17 @@
             ["img-home", "assets/img/es-home.webp", "Inicio de RadioNook con podcasts, radio en directo y audiolibros"],
             ["img-player", "assets/img/es-player.webp", "Reproductor OLED negro de RadioNook con temporizador y controles"],
             ["img-radio", "assets/img/es-radio.webp", "Explorar radio en RadioNook con emisoras españolas Hi-Fi"],
-            ["img-settings", "assets/img/es-settings.webp", "Ajustes de RadioNook con cero rastreo y ahorro de batería"]
+            ["img-settings", "assets/img/es-settings.webp", "Ajustes de RadioNook con cero rastreo y ahorro de batería"],
+            ["img-auto-browse", "assets/img/es-auto-browse.webp", "Biblioteca de RadioNook en pantalla de coche con Recientes, Podcasts, Radios y Cola"],
+            ["img-auto-player", "assets/img/es-auto-player.webp", "Reproductor en pantalla de coche mostrando RadioNook en reproducción con controles"]
           ],
           caps: [
             ["cap-home-t", "Biblioteca unificada", "cap-home-d", "Podcasts, radio y audiolibros"],
             ["cap-player-t", "Reproductor OLED", "cap-player-d", "Halo ámbar, velocidad y temporizador"],
             ["cap-radio-t", "Radio en directo", "cap-radio-d", "Emisoras españolas y Hi-Fi"],
-            ["cap-settings-t", "Batería y privacidad", "cap-settings-d", "Reglas Wi-Fi y cero rastreo"]
+            ["cap-settings-t", "Batería y privacidad", "cap-settings-d", "Reglas Wi-Fi y cero rastreo"],
+            ["cap-auto-browse-t", "Biblioteca en el coche", "cap-auto-browse-d", "Recientes, Podcasts, Radios y Cola"],
+            ["cap-auto-player-t", "Reproducción en el coche", "cap-auto-player-d", "Metadatos claros y controles seguros"]
           ],
           feats: [
             ["f1-t", "Privacidad real", "f1-d", "Sin herramientas de analítica, sin rastreadores de fallos, sin publicidad ni cuentas de usuario. Tus suscripciones, historial y descargas se guardan en tu dispositivo (salvo si activas la copia de Android)."],
@@ -689,6 +844,10 @@
         document.getElementById("lang-group").setAttribute("aria-label", c.langGroupAria);
         document.getElementById("stats").setAttribute("aria-label", c.statsAria);
         document.getElementById("preview").setAttribute("aria-label", c.showcaseAria);
+        document.getElementById("car-preview").setAttribute("aria-label", c.carShowcaseAria);
+        document.getElementById("car-badge").textContent = c.carBadge;
+        document.getElementById("car-title").textContent = c.carTitle;
+        document.getElementById("car-sub").textContent = c.carSub;
         document.getElementById("languages").setAttribute("aria-label", c.languagesAria);
         document.getElementById("faq").setAttribute("aria-label", c.faqAria);
         document.getElementById("brand-link").href = c.brandHref;
